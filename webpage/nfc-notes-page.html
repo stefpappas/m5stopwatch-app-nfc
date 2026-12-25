@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFC Notes</title>
+<style>
+body{margin:0;background:#05070c;color:#e6edf5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:20px 16px 4px;display:flex;align-items:center;justify-content:space-between}
+h1{font-size:22px;margin:0}
+button,a{font:inherit}
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;border:1px solid #2a3b4c;background:#11263a;color:#e6edf5;text-decoration:none;cursor:pointer}
+.btn.primary{border-color:#38bdf8;background:#123044}
+.btn.del{border-color:#fb7185;background:#341a20;color:#fecdd3}
+#status{padding:0 16px 8px;color:#7c8ea3;font-size:12px}
+#list{padding:4px 16px 12px;display:grid;gap:12px;align-content:start}
+.card{background:#0d1524;border:1px solid #1a2940;border-radius:16px;padding:14px}
+.name{font-weight:600;word-break:break-all}
+.meta{color:#7c8ea3;font-size:13px;margin:4px 0 12px}
+.row{display:flex;gap:10px}
+.empty{color:#7c8ea3;padding:24px 16px}
+.foot{color:#7c8ea3;font-size:12px;padding:0 16px 28px}
+</style></head>
+<body>
+<header><h1>NFC Notes</h1><button class="btn" onclick="load(true)">Refresh</button></header>
+<div id="status">connecting...</div>
+<div id="list" class="empty">Loading...</div>
+<div class="foot">Text notes saved from the StopWatch NFC app. This page updates itself automatically. Wi-Fi turns off when you leave the app on the watch.</div>
+<script>
+var lastText = null;
+var busy = false;
+function render(text){
+  var el = document.getElementById('list');
+  var notes = [];
+  try { notes = JSON.parse(text); } catch(e) { notes = []; }
+  if (!notes.length) { el.className='empty'; el.textContent='No notes yet. Scan a card on the watch.'; return; }
+  el.className='';
+  el.innerHTML = notes.map(function(n){
+    var nm = n.name.replace(/[^A-Za-z0-9_.]/g, '');
+    return '<div class="card"><div class="name">' + nm + '</div>' +
+      '<div class="meta">' + n.size + ' bytes &middot; ' + n.date + '</div>' +
+      '<div class="row"><a class="btn primary" href="/note?name=' + encodeURIComponent(nm) + '">Download</a>' +
+      '<button class="btn del" onclick="delNote(\'' + nm + '\')">Delete</button></div></div>';
+  }).join('');
+}
+async function load(force){
+  if (busy && !force) return;
+  busy = true;
+  var st = document.getElementById('status');
+  try {
+    var ctl = new AbortController();
+    var tid = setTimeout(function(){ ctl.abort(); }, 2500);
+    var r = await fetch('/notes', {cache:'no-store', signal: ctl.signal});
+    clearTimeout(tid);
+    var text = await r.text();
+    if (text !== lastText) { lastText = text; render(text); }
+    st.textContent = 'auto refresh on - ' + new Date().toLocaleTimeString();
+  } catch(e) {
+    st.textContent = 'waiting for watch...';
+  }
+  busy = false;
+}
+async function delNote(name){
+  if (!confirm('Delete ' + name + '?')) return;
+  try { await fetch('/note?name=' + encodeURIComponent(name), {method:'DELETE'}); } catch(e) {}
+  lastText = null;
+  load(true);
+}
+load(true);
+setInterval(function(){ load(false); }, 1200);
+</script>
+</body></html>
