@@ -14,6 +14,13 @@ NFC Card app for the M5Stack StopWatch (C152) with the M5Stack Unit RFID2 (WS185
 
 Grove port: connect the Unit RFID2 (shares the Grove port with ToF/AudioPlayer/Scales — only one unit at a time). The app powers the Grove port on open and releases it on close. Raw I2C master on I2C_NUM_1 (SDA G10, SCL G11).
 
+## Screenshots
+
+<img src="screenshots/nfc_card.png" width="230" alt="NFC Card: UID, chip and memory">
+<img src="screenshots/nfc_ndef.png" width="230" alt="Decoded NDEF records">
+<img src="screenshots/nfc_chip.png" width="230" alt="Chip details (GET_VERSION decode)">
+<img src="screenshots/nfc_map.png" width="230" alt="Memory map">
+
 ## What is in this repo
 
 ```
