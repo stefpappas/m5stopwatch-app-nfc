@@ -1,8 +1,8 @@
 # m5stopwatch-app-nfc — M5Stack StopWatch app
 
-**Website:** https://m5stopwatch-apps.web.app/apps/nfc · **GitHub Pages mirror:** https://stefpappas.github.io/m5stopwatch-apps-site/apps/nfc.html
+**Website:** [m5stopwatch-apps.web.app/apps/nfc](https://m5stopwatch-apps.web.app/apps/nfc) · **GitHub Pages mirror:** [stefpappas.github.io/…/apps/nfc.html](https://stefpappas.github.io/m5stopwatch-apps-site/apps/nfc.html)
 
-See all seven apps, screenshots and articles: https://m5stopwatch-apps.web.app — source of the site: https://github.com/stefpappas/m5stopwatch-apps-site
+See all seven apps, screenshots and articles: [m5stopwatch-apps.web.app](https://m5stopwatch-apps.web.app) — source of the site: [m5stopwatch-apps-site](https://github.com/stefpappas/m5stopwatch-apps-site)
 
 
 NFC Card app for the M5Stack StopWatch (C152) with the M5Stack Unit RFID2 (WS1850S, I2C address 0x28). Scans a card and shows everything readable: 7 swipe pages with UID / ATQA / SAK, GET_VERSION chip decode (vendor, type, storage, revision), full memory dump, decoded NDEF records, NFC counter, originality signature, lock & config bytes, memory map and raw TLV bytes. Every scan is saved as a `.txt` note in flash (`/spiflash/nfc_notes/nfc_<UID>.txt`). While open the app raises an open Wi-Fi AP **M5NFC** and serves a captive web page at `http://192.168.4.1` to browse, download and delete the notes (auto-refresh).
